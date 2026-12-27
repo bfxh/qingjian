@@ -211,7 +211,7 @@ impl PhrasesPage {
         self.select_row(selected);
         set_checked(
             &self.system_replacements,
-            config.general.system_text_replacements,
+            config.general.advanced.system_text_replacements,
         );
     }
 

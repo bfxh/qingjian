@@ -108,8 +108,8 @@ impl Settings {
     /// 没设过时框里显示主题的字号，原样交回不写（见 [`qingjian_platform::FontSize::edited`]）。
     fn save_font_size(&mut self, style: &str, size: Option<f64>) {
         let current = match style {
-            "candidate" => self.config.general.candidate_font_size,
-            _ => self.config.general.annotation_font_size,
+            "candidate" => self.config.general.display.candidate_font_size,
+            _ => self.config.general.display.annotation_font_size,
         };
         let themes = ThemeLibrary::load(qingjian_platform::dirs::themes_dir().as_deref());
         let theme_size = themes

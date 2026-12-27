@@ -19,7 +19,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
     let font_text = settings
         .font_query
         .clone()
-        .unwrap_or_else(|| g.font.clone());
+        .unwrap_or_else(|| g.display.font.clone());
     let query = font_text.to_lowercase();
     let suggestions: Vec<String> = settings
         .families
@@ -60,7 +60,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "横排时只给高亮的候选显示译词。",
             mode_combo(
                 &LayoutMode::ALL,
-                g.layout,
+                g.display.layout,
                 LayoutMode::label,
                 context.callback(Message::Layout),
             ),
@@ -69,8 +69,8 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "多行展开",
             "勾上后横排下 ↑ / ↓ 把一行展开成 6 行矩阵并换行，← / → 在候选之间移动（← 顶到第一个候选后接着按可移动拼音光标，→ 移回末尾后恢复移动候选），第一排再按 ↑ 回到第一个候选，Esc 第一下先收回；不勾（缺省）按键与以前一样。",
             ToggleSwitch::new()
-                .is_on(g.horizontal_grid)
-                .is_enabled(g.layout == LayoutMode::Horizontal)
+                .is_on(g.display.horizontal_grid)
+                .is_enabled(g.display.layout == LayoutMode::Horizontal)
                 .on_toggled(context.callback(Message::HorizontalGrid)),
         ),
         field(
@@ -78,7 +78,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "青简渲染器让候选窗口在各平台一致。",
             mode_combo(
                 &CandidateRenderer::ALL,
-                g.renderer,
+                g.display.renderer,
                 CandidateRenderer::label,
                 context.callback(Message::Renderer),
             ),
@@ -98,7 +98,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "候选字号",
             "单位是点，清空或填 0 回到主题的字号；行高跟着缩放。只对青简渲染器生效。",
             size_box(
-                g.candidate_font_size,
+                g.display.candidate_font_size,
                 theme.theme_size("candidate"),
                 context.callback(Message::CandidateFontSize),
             ),
@@ -107,7 +107,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "译文字号",
             "单位是点，清空或填 0 回到主题的字号。只对青简渲染器生效。",
             size_box(
-                g.annotation_font_size,
+                g.display.annotation_font_size,
                 theme.theme_size("annotation"),
                 context.callback(Message::AnnotationFontSize),
             ),
@@ -123,7 +123,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "过渡动画",
             "高亮换候选时滑过去、主题里的循环动画。关掉后直接跳到位；系统关了「动画效果」时也不播。",
             ToggleSwitch::new()
-                .is_on(g.animations)
+                .is_on(g.display.animations)
                 .on_toggled(context.callback(Message::Animations)),
         ),
         field(
@@ -131,7 +131,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "「只在候选窗口」时正在敲的拼音不显示在应用里，终端或行内拼音不正常的应用可以选它。",
             mode_combo(
                 &PreeditMode::ALL,
-                g.preedit,
+                g.candidates.preedit,
                 PreeditMode::label,
                 context.callback(Message::Preedit),
             ),

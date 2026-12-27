@@ -125,6 +125,7 @@ pub fn learning_language(config: &Config) -> Option<Language> {
     Some(
         config
             .general
+            .candidates
             .learning_language
             .parse()
             .unwrap_or(Language::English),

@@ -188,7 +188,7 @@ pub fn learning_language(config: &Config) -> Option<Language> {
     if config.general.learning_language_off() {
         return None;
     }
-    let code = &config.general.learning_language;
+    let code = &config.general.candidates.learning_language;
     Some(code.parse().unwrap_or_else(|_| {
         tracing::warn!(code, "不认识的学习语言，按英文");
         Language::English

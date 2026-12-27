@@ -138,14 +138,14 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "候选上显示码",
             "码用方括号紧跟在候选词后面，显示成「鹤[rbm] crane」。开着时不用进辅码：纯拼音打字候选也带词的码（首条），方便边打边记。",
             ToggleSwitch::new()
-                .is_on(settings.config.general.aux_code_show)
+                .is_on(settings.config.general.schemes.aux_code_show)
                 .on_toggled(context.callback(Message::AuxCodeShow)),
         ),
         field(
             "码删空后保持辅码",
             "删空码后 ; 仍在、候选全部回来，再按一次退格才退出辅码；关掉则删空即回拼音态。",
             ToggleSwitch::new()
-                .is_on(settings.config.general.aux_code_keep_empty)
+                .is_on(settings.config.general.schemes.aux_code_keep_empty)
                 .on_toggled(context.callback(Message::AuxCodeKeepEmpty)),
         ),
         TextBlock::new()

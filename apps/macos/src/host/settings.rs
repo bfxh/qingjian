@@ -97,7 +97,7 @@ impl Host {
 
     /// 标点切换键：翻转中文模式的全半角标点，落盘后热加载。英文模式一律半角，调用方不在英文模式下调。
     pub fn toggle_punctuation(&mut self) {
-        let full_width = !self.settings.config().general.full_width_punctuation;
+        let full_width = !self.settings.config().general.input.full_width_punctuation;
         tracing::debug!(full_width, "切换全角标点");
         if self
             .settings
@@ -241,10 +241,18 @@ impl Host {
                 }
             }
             (Setting::CandidateFontSize, SettingValue::Text(text)) => {
-                self.set_font_size("candidate", &text, config.general.candidate_font_size);
+                self.set_font_size(
+                    "candidate",
+                    &text,
+                    config.general.display.candidate_font_size,
+                );
             }
             (Setting::AnnotationFontSize, SettingValue::Text(text)) => {
-                self.set_font_size("annotation", &text, config.general.annotation_font_size);
+                self.set_font_size(
+                    "annotation",
+                    &text,
+                    config.general.display.annotation_font_size,
+                );
             }
             (Setting::ResetFontSizes, _) => {
                 self.settings.set_value("general", "candidate_font_size", 0);

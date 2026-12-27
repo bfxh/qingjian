@@ -266,51 +266,55 @@ impl Router {
         // 拼音侧与形码侧一起装配（双拼 / 注音 / 混输都在里面）
         self.reload_schemes(config);
         self.engine.set_traditional(config.general.traditional());
-        self.engine.set_learning(config.general.learning);
+        self.engine.set_learning(config.general.advanced.learning);
         self.engine
             .set_auto_phrase(config.auto_phrase.enabled, config.auto_phrase.max_chars);
         self.engine.set_mode_keys(config.shortcut.mode);
         self.engine
             .set_aux_code_key(config.general.aux_code_key(), config.general.page_keys());
         self.engine
-            .set_aux_keep_empty(config.general.aux_code_keep_empty);
+            .set_aux_keep_empty(config.general.schemes.aux_code_keep_empty);
         self.engine.set_aux_enabled(config.aux_code.enabled);
-        self.engine.set_aux_show(config.general.aux_code_show);
-        self.engine.set_show_tones(config.general.show_tones);
-        self.engine.set_chinese_first(config.general.chinese_first);
         self.engine
-            .set_spelling_correction(config.general.spelling_correction);
+            .set_aux_show(config.general.schemes.aux_code_show);
         self.engine
-            .set_emoji_limit(usize::from(config.general.emoji.get()));
+            .set_show_tones(config.general.candidates.show_tones);
         self.engine
-            .set_kaomoji_limit(usize::from(config.general.kaomoji.get()));
+            .set_chinese_first(config.general.candidates.chinese_first);
         self.engine
-            .set_symbol_limit(usize::from(config.general.symbols.get()));
+            .set_spelling_correction(config.general.candidates.spelling_correction);
         self.engine
-            .set_english_in_chinese(config.general.english_in_chinese);
+            .set_emoji_limit(usize::from(config.general.candidates.emoji.get()));
         self.engine
-            .set_show_english_pronunciation(config.general.show_english_pronunciation);
+            .set_kaomoji_limit(usize::from(config.general.candidates.kaomoji.get()));
+        self.engine
+            .set_symbol_limit(usize::from(config.general.candidates.symbols.get()));
+        self.engine
+            .set_english_in_chinese(config.general.candidates.english_in_chinese);
+        self.engine
+            .set_show_english_pronunciation(config.general.candidates.show_english_pronunciation);
         self.engine
             .set_english_max_in_chinese(config.general.english_max_in_chinese());
         self.engine
             .set_english_min_position(config.general.english_min_position());
         self.engine
-            .set_shift_letter_compose(config.general.shift_letter.compose());
-        self.engine.set_auto_space(config.general.auto_space);
+            .set_shift_letter_compose(config.general.input.shift_letter.compose());
         self.engine
-            .set_half_width_symbols(&config.general.half_width_symbols);
+            .set_auto_space(config.general.candidates.auto_space);
+        self.engine
+            .set_half_width_symbols(&config.general.input.half_width_symbols);
         self.engine.set_pair_punctuation(
-            config.general.pair_punctuation,
-            config.general.english_pair_punctuation,
+            config.general.input.pair_punctuation,
+            config.general.input.english_pair_punctuation,
         );
         self.engine
-            .set_shuangpin_raw_preedit(config.general.shuangpin_raw_preedit);
+            .set_shuangpin_raw_preedit(config.general.schemes.shuangpin_raw_preedit);
         self.engine
-            .set_shuangpin_raw_window(config.general.shuangpin_raw_window);
+            .set_shuangpin_raw_window(config.general.schemes.shuangpin_raw_window);
         self.engine
-            .set_shuangpin_full_pinyin(config.general.shuangpin_full_pinyin);
+            .set_shuangpin_full_pinyin(config.general.schemes.shuangpin_full_pinyin);
         self.engine
-            .set_hold_selections(config.general.hold_selections);
+            .set_hold_selections(config.general.input.hold_selections);
         self.engine
             .set_context_memory(config.model.context_memory_seconds);
         let previous = self.config.render_settings();

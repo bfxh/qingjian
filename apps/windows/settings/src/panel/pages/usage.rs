@@ -68,6 +68,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
     // 学习语言关着就没有词汇可统计
     let language = (!general.learning_language_off()).then(|| {
         general
+            .candidates
             .learning_language
             .parse::<Language>()
             .unwrap_or(Language::English)

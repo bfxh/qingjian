@@ -58,7 +58,7 @@ pub fn input(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErr
             tr("input.raw_preedit"),
             Some(tr("input.raw_preedit_info")),
             ("general", "shuangpin_raw_preedit"),
-            general.shuangpin_raw_preedit,
+            general.schemes.shuangpin_raw_preedit,
             false,
         )?);
         if Feature::ShuangpinRawWindow.here() {
@@ -68,7 +68,7 @@ pub fn input(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErr
                 tr("input.raw_window"),
                 Some(tr("input.raw_window_info")),
                 ("general", "shuangpin_raw_window"),
-                general.shuangpin_raw_window,
+                general.schemes.shuangpin_raw_window,
                 false,
             )?);
         }
@@ -78,7 +78,7 @@ pub fn input(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErr
             tr("input.full_pinyin"),
             Some(tr("input.full_pinyin_info")),
             ("general", "shuangpin_full_pinyin"),
-            general.shuangpin_full_pinyin,
+            general.schemes.shuangpin_full_pinyin,
             false,
         )?);
     }
@@ -88,7 +88,7 @@ pub fn input(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErr
         tr("input.hold_selections"),
         Some(tr("input.hold_selections_info")),
         ("general", "hold_selections"),
-        general.hold_selections,
+        general.input.hold_selections,
         false,
     )?);
     if Feature::Schemes.here() {
@@ -183,7 +183,7 @@ pub fn input(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErr
         tr("input.spelling_correction"),
         Some(tr("input.spelling_correction_info")),
         ("general", "spelling_correction"),
-        general.spelling_correction,
+        general.candidates.spelling_correction,
         pinyin_off,
     )?;
     out.push(section_title(ui, theme, tr("input.section_correction"))?);
@@ -204,7 +204,7 @@ fn key_hint(ui: &mut Ui<Message>, page: &Page) -> Result<[NodeId; 3], RenderErro
         ui,
         page,
         Popup::KeyHint,
-        (general.key_hint.label(), &names),
+        (general.display.key_hint.label(), &names),
         120.0,
         false,
     )?;
@@ -212,7 +212,7 @@ fn key_hint(ui: &mut Ui<Message>, page: &Page) -> Result<[NodeId; 3], RenderErro
         .info(tr("input.key_hint_info"))
         .control(control)
         .build(ui, theme)?;
-    let off = general.key_hint == KeyHintMode::Off;
+    let off = general.display.key_hint == KeyHintMode::Off;
     let size = percent_slider(
         ui,
         page,
@@ -257,7 +257,7 @@ fn aux_code(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErro
             page,
             tr("input.aux_show"),
             ("general", "aux_code_show"),
-            general.aux_code_show,
+            general.schemes.aux_code_show,
             !aux.enabled,
         )?,
         toggle_with(
@@ -265,7 +265,7 @@ fn aux_code(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderErro
             page,
             tr("input.aux_keep_empty"),
             ("general", "aux_code_keep_empty"),
-            general.aux_code_keep_empty,
+            general.schemes.aux_code_keep_empty,
             !aux.enabled,
         )?,
         aux_scheme(ui, page)?,

@@ -33,8 +33,11 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
     let languages = learning_languages();
     let language = languages
         .iter()
-        .find(|(code, _)| *code == general.learning_language)
-        .map_or(general.learning_language.as_str(), |(_, label)| label);
+        .find(|(code, _)| *code == general.candidates.learning_language)
+        .map_or(
+            general.candidates.learning_language.as_str(),
+            |(_, label)| label,
+        );
     let names: Vec<&str> = languages.iter().map(|(_, name)| *name).collect();
     let language = select(
         ui,
@@ -70,7 +73,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             tr("candidates.translation_pos"),
             Some(tr("candidates.translation_pos_info")),
             ("general", "translation_pos"),
-            general.translation_pos,
+            general.candidates.translation_pos,
             general.learning_language_off(),
         )?,
         toggle_info(
@@ -79,7 +82,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             tr("candidates.english_pronunciation"),
             Some(tr("candidates.english_pronunciation_info")),
             ("general", "show_english_pronunciation"),
-            general.show_english_pronunciation,
+            general.candidates.show_english_pronunciation,
             false,
         )?,
     ];
@@ -89,7 +92,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             page,
             "numpad-digit",
             &NumpadDigit::ALL,
-            general.numpad_digit,
+            general.input.numpad_digit,
             NumpadDigit::label,
             |value| Message::set("general", "numpad_digit", value.key()),
         )?;
@@ -108,7 +111,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             tr("candidates.show_tones"),
             Some(tr("candidates.show_tones_info")),
             ("general", "show_tones"),
-            general.show_tones,
+            general.candidates.show_tones,
             false,
         )?);
     }
@@ -122,7 +125,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             Popup::Emoji,
             tr("candidates.emoji"),
             tr("candidates.emoji_info"),
-            general.emoji,
+            general.candidates.emoji,
         )?,
         count(
             ui,
@@ -130,7 +133,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             Popup::Kaomoji,
             tr("candidates.kaomoji"),
             tr("candidates.kaomoji_info"),
-            general.kaomoji,
+            general.candidates.kaomoji,
         )?,
         count(
             ui,
@@ -138,7 +141,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             Popup::Symbols,
             tr("candidates.symbols"),
             tr("candidates.symbols_info"),
-            general.symbols,
+            general.candidates.symbols,
         )?,
     ];
     out.push(section_title(ui, theme, tr("candidates.section_extras"))?);
@@ -151,7 +154,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             tr("candidates.learning"),
             Some(tr("candidates.learning_info")),
             ("general", "learning"),
-            general.learning,
+            general.advanced.learning,
             false,
         )?,
         toggle_info(
@@ -174,7 +177,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             tr("candidates.english_in_chinese"),
             Some("hello、compa → company"),
             ("general", "english_in_chinese"),
-            general.english_in_chinese,
+            general.candidates.english_in_chinese,
             false,
         )?,
         SettingRow::new(tr("candidates.english_max"))
@@ -183,7 +186,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
                 ui,
                 page,
                 general.english_max_in_chinese(),
-                !general.english_in_chinese,
+                !general.candidates.english_in_chinese,
             )?)
             .build(ui, theme)?,
         SettingRow::new(tr("candidates.english_position"))
@@ -192,7 +195,7 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
                 ui,
                 page,
                 general.english_min_position(),
-                !general.english_in_chinese,
+                !general.candidates.english_in_chinese,
             )?)
             .build(ui, theme)?,
         toggle_with(
@@ -200,8 +203,8 @@ pub fn candidates(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             page,
             tr("candidates.chinese_first"),
             ("general", "chinese_first"),
-            general.chinese_first,
-            !general.english_in_chinese,
+            general.candidates.chinese_first,
+            !general.candidates.english_in_chinese,
         )?,
     ];
     out.push(section_title(ui, theme, tr("candidates.section_english"))?);
@@ -285,6 +288,7 @@ fn translation_row(
         .control(language);
     let missing = !general.learning_language_off()
         && general
+            .candidates
             .learning_language
             .parse::<Language>()
             .is_ok_and(|language| !page.settings.library.glossary_languages.contains(&language));

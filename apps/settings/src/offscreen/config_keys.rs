@@ -285,7 +285,7 @@ fn clipboard_process_reads_the_same_keys() {
             sync_neon: false,
             device_name: "坚强的高松灯".to_owned(),
             excluded_apps: vec!["Secret".to_owned()],
-            language: config.general.ui_language.clone(),
+            language: config.general.advanced.ui_language.clone(),
         }
     );
 }

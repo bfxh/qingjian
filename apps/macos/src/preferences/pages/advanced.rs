@@ -76,8 +76,11 @@ impl AdvancedPage {
     }
 
     pub fn sync(&self, config: &Config) {
-        set_checked(&self.verbose, config.general.log_level == LogLevel::Debug);
-        set_checked(&self.learning, config.general.learning);
-        set_checked(&self.input_log, config.general.input_log);
+        set_checked(
+            &self.verbose,
+            config.general.advanced.log_level == LogLevel::Debug,
+        );
+        set_checked(&self.learning, config.general.advanced.learning);
+        set_checked(&self.input_log, config.general.advanced.input_log);
     }
 }

@@ -73,7 +73,7 @@ pub fn code_options(page: &Page) -> Vec<(String, String)> {
 
 /// 配置里的界面语言，没写时是缺省的那一种，好在下拉框里对上。
 pub fn ui_language(general: &GeneralConfig) -> &str {
-    match general.ui_language.trim() {
+    match general.advanced.ui_language.trim() {
         "" => UI_LANGUAGE_DEFAULT,
         tag => tag,
     }
@@ -133,12 +133,14 @@ pub fn menu(
                 let values: Vec<String> = std::iter::once(String::new())
                     .chain(families.iter().cloned())
                     .collect();
-                let selected = values.iter().position(|value| *value == general.font);
+                let selected = values
+                    .iter()
+                    .position(|value| *value == general.display.font);
                 ("font", labels, strings(values), selected)
             }
             Popup::Scheme => {
                 let options = scheme_options(page);
-                let current = general.scheme.trim();
+                let current = general.schemes.scheme.trim();
                 let selected = options
                     .iter()
                     .position(|(_, key)| *key == current)
@@ -170,7 +172,7 @@ pub fn menu(
                 ),
                 learning_languages()
                     .iter()
-                    .position(|(code, _)| *code == general.learning_language),
+                    .position(|(code, _)| *code == general.candidates.learning_language),
             ),
             Popup::Traditional => {
                 let current = general.traditional();
@@ -219,7 +221,7 @@ pub fn menu(
                 ),
                 KeyHintMode::ALL
                     .iter()
-                    .position(|mode| *mode == general.key_hint),
+                    .position(|mode| *mode == general.display.key_hint),
             ),
             Popup::UiLanguage => {
                 let (labels, values): (Vec<String>, Vec<String>) = ui_language_options()
@@ -243,13 +245,13 @@ pub fn menu(
                 ),
                 ThirdInputMethod::ALL
                     .iter()
-                    .position(|method| *method == general.double_shift_input),
+                    .position(|method| *method == general.input.double_shift_input),
             ),
             Popup::Emoji | Popup::Kaomoji | Popup::Symbols => {
                 let (key, count) = match popup {
-                    Popup::Emoji => ("emoji", general.emoji),
-                    Popup::Kaomoji => ("kaomoji", general.kaomoji),
-                    _ => ("symbols", general.symbols),
+                    Popup::Emoji => ("emoji", general.candidates.emoji),
+                    Popup::Kaomoji => ("kaomoji", general.candidates.kaomoji),
+                    _ => ("symbols", general.candidates.symbols),
                 };
                 (
                     key,

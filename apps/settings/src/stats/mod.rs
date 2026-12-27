@@ -48,6 +48,7 @@ impl Stats {
         };
         let vocabulary = (!general.learning_language_off()).then(|| {
             let language = general
+                .candidates
                 .learning_language
                 .parse::<Language>()
                 .unwrap_or(Language::English);

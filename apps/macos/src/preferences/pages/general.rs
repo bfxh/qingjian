@@ -290,9 +290,9 @@ impl GeneralPage {
         let general = &config.general;
         select(
             &self.punctuation,
-            Some(usize::from(!general.full_width_punctuation)),
+            Some(usize::from(!general.input.full_width_punctuation)),
         );
-        set_checked(&self.punct_commits, general.punct_commits);
+        set_checked(&self.punct_commits, general.input.punct_commits);
         select(
             &self.learning_language,
             if general.learning_language_off() {
@@ -300,7 +300,7 @@ impl GeneralPage {
             } else {
                 self.languages
                     .iter()
-                    .position(|l| l.code() == general.learning_language)
+                    .position(|l| l.code() == general.candidates.learning_language)
             },
         );
         select(&self.page_size, Some(general.page_size() - 1));
@@ -317,7 +317,10 @@ impl GeneralPage {
             &self.wubi,
             general.code().as_deref() == Some(qingjian_platform::code_schemes::WUBI86),
         );
-        set_checked(&self.shuangpin_raw_preedit, general.shuangpin_raw_preedit);
+        set_checked(
+            &self.shuangpin_raw_preedit,
+            general.schemes.shuangpin_raw_preedit,
+        );
         self.shuangpin_raw_preedit
             .setEnabled(general.scheme().is_shuangpin());
         select(
@@ -326,20 +329,33 @@ impl GeneralPage {
                 .iter()
                 .position(|variant| *variant == general.traditional()),
         );
-        select(&self.emoji, Some(usize::from(general.emoji.get())));
-        select(&self.kaomoji, Some(usize::from(general.kaomoji.get())));
-        select(&self.symbols, Some(usize::from(general.symbols.get())));
-        set_checked(&self.english, general.english_candidates);
+        select(
+            &self.emoji,
+            Some(usize::from(general.candidates.emoji.get())),
+        );
+        select(
+            &self.kaomoji,
+            Some(usize::from(general.candidates.kaomoji.get())),
+        );
+        select(
+            &self.symbols,
+            Some(usize::from(general.candidates.symbols.get())),
+        );
+        set_checked(&self.english, general.candidates.english_candidates);
         set_checked(
             &self.english_only_in_apps,
             !config.apps.english_candidates_everywhere(),
         );
         self.english_only_in_apps
-            .setEnabled(general.english_candidates);
-        set_checked(&self.english_in_chinese, general.english_in_chinese);
-        set_checked(&self.chinese_first, general.chinese_first);
-        self.chinese_first.setEnabled(general.english_in_chinese);
-        set_checked(&self.auto_space, general.auto_space);
-        set_checked(&self.shift_letter, general.shift_letter.compose());
+            .setEnabled(general.candidates.english_candidates);
+        set_checked(
+            &self.english_in_chinese,
+            general.candidates.english_in_chinese,
+        );
+        set_checked(&self.chinese_first, general.candidates.chinese_first);
+        self.chinese_first
+            .setEnabled(general.candidates.english_in_chinese);
+        set_checked(&self.auto_space, general.candidates.auto_space);
+        set_checked(&self.shift_letter, general.input.shift_letter.compose());
     }
 }

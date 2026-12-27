@@ -92,7 +92,7 @@ fn log_dir() -> Option<PathBuf> {
 /// 返回的 guard 要活到进程结束，否则缓冲的日志不落盘。
 fn init_logging(config: &Config) -> Option<tracing_appender::non_blocking::WorkerGuard> {
     use tracing_subscriber::fmt::writer::MakeWriterExt;
-    let level = if config.general.log_level == LogLevel::Debug {
+    let level = if config.general.advanced.log_level == LogLevel::Debug {
         "debug"
     } else {
         "info"
@@ -220,7 +220,7 @@ fn main() -> ExitCode {
         bundled_schemes_dir: dispatch::find_bundled_schemes(&root),
         aux_code: config.aux_code.clone(),
         user: user.clone(),
-        input_log: config.general.input_log,
+        input_log: config.general.advanced.input_log,
         ..AssemblySpec::new(&dict)
     };
     let mut engine = match assemble_with_fallback(spec, &root) {
@@ -237,30 +237,30 @@ fn main() -> ExitCode {
     }
     // 拼音侧与形码侧在 `configure_schemes` 里一起装配（双拼 / 注音 / 混输都在那）
     engine.set_traditional(config.general.traditional());
-    engine.set_learning(config.general.learning);
+    engine.set_learning(config.general.advanced.learning);
     engine.set_auto_phrase(config.auto_phrase.enabled, config.auto_phrase.max_chars);
     engine.set_mode_keys(config.shortcut.mode);
     engine.set_aux_code_key(config.general.aux_code_key(), config.general.page_keys());
-    engine.set_aux_keep_empty(config.general.aux_code_keep_empty);
+    engine.set_aux_keep_empty(config.general.schemes.aux_code_keep_empty);
     engine.set_aux_enabled(config.aux_code.enabled);
-    engine.set_aux_show(config.general.aux_code_show);
-    engine.set_show_tones(config.general.show_tones);
-    engine.set_chinese_first(config.general.chinese_first);
-    engine.set_spelling_correction(config.general.spelling_correction);
-    engine.set_emoji_limit(usize::from(config.general.emoji.get()));
-    engine.set_kaomoji_limit(usize::from(config.general.kaomoji.get()));
-    engine.set_symbol_limit(usize::from(config.general.symbols.get()));
-    engine.set_english_in_chinese(config.general.english_in_chinese);
-    engine.set_show_english_pronunciation(config.general.show_english_pronunciation);
+    engine.set_aux_show(config.general.schemes.aux_code_show);
+    engine.set_show_tones(config.general.candidates.show_tones);
+    engine.set_chinese_first(config.general.candidates.chinese_first);
+    engine.set_spelling_correction(config.general.candidates.spelling_correction);
+    engine.set_emoji_limit(usize::from(config.general.candidates.emoji.get()));
+    engine.set_kaomoji_limit(usize::from(config.general.candidates.kaomoji.get()));
+    engine.set_symbol_limit(usize::from(config.general.candidates.symbols.get()));
+    engine.set_english_in_chinese(config.general.candidates.english_in_chinese);
+    engine.set_show_english_pronunciation(config.general.candidates.show_english_pronunciation);
     engine.set_english_max_in_chinese(config.general.english_max_in_chinese());
     engine.set_english_min_position(config.general.english_min_position());
-    engine.set_shift_letter_compose(config.general.shift_letter.compose());
-    engine.set_auto_space(config.general.auto_space);
-    engine.set_half_width_symbols(&config.general.half_width_symbols);
-    engine.set_shuangpin_raw_preedit(config.general.shuangpin_raw_preedit);
-    engine.set_shuangpin_raw_window(config.general.shuangpin_raw_window);
-    engine.set_shuangpin_full_pinyin(config.general.shuangpin_full_pinyin);
-    engine.set_hold_selections(config.general.hold_selections);
+    engine.set_shift_letter_compose(config.general.input.shift_letter.compose());
+    engine.set_auto_space(config.general.candidates.auto_space);
+    engine.set_half_width_symbols(&config.general.input.half_width_symbols);
+    engine.set_shuangpin_raw_preedit(config.general.schemes.shuangpin_raw_preedit);
+    engine.set_shuangpin_raw_window(config.general.schemes.shuangpin_raw_window);
+    engine.set_shuangpin_full_pinyin(config.general.schemes.shuangpin_full_pinyin);
+    engine.set_hold_selections(config.general.input.hold_selections);
     engine.set_context_memory(config.model.context_memory_seconds);
     engine.log_session(env!("CARGO_PKG_VERSION"), "windows");
     let usage_path = user

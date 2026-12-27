@@ -91,7 +91,10 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "选「, .」或「- =」时组句中敲对应符号是翻页，不再是上屏加标点。",
             ComboBox::new()
                 .items_source(PAGE_KEYS.iter().map(|(label, _)| *label))
-                .selected_index(index_of(&PAGE_KEYS, &settings.config.general.page_keys))
+                .selected_index(index_of(
+                    &PAGE_KEYS,
+                    &settings.config.general.candidates.page_keys,
+                ))
                 .on_selection_changed(context.callback(Message::PageKeys)),
         ),
         field(

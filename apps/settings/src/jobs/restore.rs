@@ -98,7 +98,7 @@ fn wanted(config: &Config, library: &Library) -> Vec<String> {
         .collect();
     let general = &config.general;
     if !general.learning_language_off()
-        && let Ok(language) = general.learning_language.parse::<Language>()
+        && let Ok(language) = general.candidates.learning_language.parse::<Language>()
         && !library.glossary_languages.contains(&language)
     {
         ids.push(format!("glossary-{}", language.code()));
@@ -150,7 +150,7 @@ mod tests {
         let mut config = Config::default();
         config.dictionaries.domains = domains.iter().map(|s| (*s).to_owned()).collect();
         config.dictionaries.disabled = disabled.iter().map(|s| (*s).to_owned()).collect();
-        config.general.learning_language = learning.to_owned();
+        config.general.candidates.learning_language = learning.to_owned();
         config
     }
 

@@ -20,65 +20,70 @@ impl Host {
         self.engine.set_fuzzy(config.fuzzy.clone());
         self.engine.set_traditional(config.general.traditional());
         self.engine
-            .set_full_width_punctuation(config.general.full_width_punctuation);
+            .set_full_width_punctuation(config.general.input.full_width_punctuation);
         self.apply_custom_phrases(&config);
         self.engine.set_mode_keys(config.shortcut.mode);
-        self.engine.set_chinese_first(config.general.chinese_first);
         self.engine
-            .set_spelling_correction(config.general.spelling_correction);
+            .set_chinese_first(config.general.candidates.chinese_first);
         self.engine
-            .set_emoji_limit(usize::from(config.general.emoji.get()));
+            .set_spelling_correction(config.general.candidates.spelling_correction);
         self.engine
-            .set_kaomoji_limit(usize::from(config.general.kaomoji.get()));
+            .set_emoji_limit(usize::from(config.general.candidates.emoji.get()));
         self.engine
-            .set_symbol_limit(usize::from(config.general.symbols.get()));
+            .set_kaomoji_limit(usize::from(config.general.candidates.kaomoji.get()));
         self.engine
-            .set_english_in_chinese(config.general.english_in_chinese);
+            .set_symbol_limit(usize::from(config.general.candidates.symbols.get()));
+        self.engine
+            .set_english_in_chinese(config.general.candidates.english_in_chinese);
         self.engine
             .set_english_max_in_chinese(config.general.english_max_in_chinese());
         self.engine
             .set_english_min_position(config.general.english_min_position());
-        self.engine.set_auto_space(config.general.auto_space);
         self.engine
-            .set_half_width_symbols(&config.general.half_width_symbols);
+            .set_auto_space(config.general.candidates.auto_space);
         self.engine
-            .set_shift_letter_compose(config.general.shift_letter.compose());
+            .set_half_width_symbols(&config.general.input.half_width_symbols);
+        self.engine
+            .set_shift_letter_compose(config.general.input.shift_letter.compose());
         self.apply_scheme(&config);
         self.engine
             .set_aux_code_key(config.general.aux_code_key(), config.general.page_keys());
         self.engine
-            .set_aux_keep_empty(config.general.aux_code_keep_empty);
+            .set_aux_keep_empty(config.general.schemes.aux_code_keep_empty);
         self.engine.set_aux_enabled(config.aux_code.enabled);
-        self.engine.set_aux_show(config.general.aux_code_show);
-        self.engine.set_show_tones(config.general.show_tones);
-        self.aux_code_show = config.general.aux_code_show;
+        self.engine
+            .set_aux_show(config.general.schemes.aux_code_show);
+        self.engine
+            .set_show_tones(config.general.candidates.show_tones);
+        self.aux_code_show = config.general.schemes.aux_code_show;
         if force || self.applied_aux_code.as_ref() != Some(&config.aux_code) {
             self.reload_aux_codes();
         }
         self.engine
-            .set_shuangpin_raw_preedit(config.general.shuangpin_raw_preedit);
+            .set_shuangpin_raw_preedit(config.general.schemes.shuangpin_raw_preedit);
         self.engine
-            .set_shuangpin_raw_window(config.general.shuangpin_raw_window);
+            .set_shuangpin_raw_window(config.general.schemes.shuangpin_raw_window);
         self.engine
-            .set_shuangpin_full_pinyin(config.general.shuangpin_full_pinyin);
+            .set_shuangpin_full_pinyin(config.general.schemes.shuangpin_full_pinyin);
         self.engine
-            .set_hold_selections(config.general.hold_selections);
+            .set_hold_selections(config.general.input.hold_selections);
         self.engine
             .set_context_memory(config.model.context_memory_seconds);
-        self.engine.set_learning(config.general.learning);
+        self.engine.set_learning(config.general.advanced.learning);
         self.engine
             .set_auto_phrase(config.auto_phrase.enabled, config.auto_phrase.max_chars);
-        logging::set_level(config.general.log_level);
+        logging::set_level(config.general.advanced.log_level);
         self.translation_keys = config.shortcut.translation_keys();
         self.translate_keys = config.shortcut.translate_selection;
         // 中英切换键：macOS 只认单击 Shift（勾上后 Caps Lock 退化成只管大小写），其余勾选项不用但要说一声。
         // 关掉英文模式时 Shift 与 Caps Lock 两条路都不切
         self.mode_switch
-            .set_enabled(config.general.english_mode && config.shortcut.switch_mode.shift);
+            .set_enabled(config.general.input.english_mode && config.shortcut.switch_mode.shift);
         self.mode_switch
-            .set_english_off(!config.general.english_mode);
+            .set_english_off(!config.general.input.english_mode);
         self.mode_switch.set_third_enabled(
-            config.general.double_shift_input == qingjian_platform::ThirdInputMethod::Vietnamese,
+            config.general.input.double_shift_input
+                == qingjian_platform::ThirdInputMethod::Vietnamese,
         );
         if config.shortcut.switch_mode.control || config.shortcut.switch_mode.ctrl_alt_space {
             tracing::warn!(
@@ -94,37 +99,37 @@ impl Host {
         self.extra_page_keys = config.shortcut.extra_page_keys;
         self.highlight_keys = config.shortcut.highlight_keys;
         self.extra_candidate_navigation = config.shortcut.extra_candidate_navigation;
-        self.punct_commits = config.general.punct_commits;
-        self.preedit_mode = config.general.preedit;
-        self.translation_pos = config.general.translation_pos;
-        self.show_english_pronunciation = config.general.show_english_pronunciation;
-        self.english_candidates = config.general.english_candidates;
+        self.punct_commits = config.general.input.punct_commits;
+        self.preedit_mode = config.general.candidates.preedit;
+        self.translation_pos = config.general.candidates.translation_pos;
+        self.show_english_pronunciation = config.general.candidates.show_english_pronunciation;
+        self.english_candidates = config.general.candidates.english_candidates;
         self.apps = config.apps.clone();
         self.window.set_appearance(config.general.appearance());
-        self.key_hint_mode = config.general.key_hint;
+        self.key_hint_mode = config.general.display.key_hint;
         self.window
             .set_key_hint_opacity(config.general.key_hint_opacity());
         self.window
             .set_key_hint_size(config.general.key_hint_size());
-        self.window.set_layout(config.general.layout);
-        if self.layout != config.general.layout
-            || self.horizontal_grid != config.general.horizontal_grid
-            || self.grid_page_keys != config.general.grid_page_keys
+        self.window.set_layout(config.general.display.layout);
+        if self.layout != config.general.display.layout
+            || self.horizontal_grid != config.general.display.horizontal_grid
+            || self.grid_page_keys != config.general.display.grid_page_keys
         {
-            self.layout = config.general.layout;
-            self.horizontal_grid = config.general.horizontal_grid;
-            self.grid_page_keys = config.general.grid_page_keys;
+            self.layout = config.general.display.layout;
+            self.horizontal_grid = config.general.display.horizontal_grid;
+            self.grid_page_keys = config.general.display.grid_page_keys;
             self.session.collapse();
         }
-        self.window.set_font(&config.general.font);
+        self.window.set_font(&config.general.display.font);
         self.themes.refresh();
         self.window
             .set_render_theme(self.render_theme(&config.general));
-        self.window.set_renderer(config.general.renderer);
+        self.window.set_renderer(config.general.display.renderer);
         self.apply_learning_language(&config.general);
-        if self.input_log_enabled != Some(config.general.input_log) {
-            self.input_log_enabled = Some(config.general.input_log);
-            self.open_input_log(config.general.input_log);
+        if self.input_log_enabled != Some(config.general.advanced.input_log) {
+            self.input_log_enabled = Some(config.general.advanced.input_log);
+            self.open_input_log(config.general.advanced.input_log);
         }
         if force || config.predict != self.applied_predict {
             if config.predict.enabled {
@@ -196,7 +201,7 @@ impl Host {
 
     /// 配置里的自定义短语，`[general] system_text_replacements` 开着时再并上系统的文本替换，一起推给 Engine。
     fn apply_custom_phrases(&mut self, config: &qingjian_platform::Config) {
-        let phrases = if config.general.system_text_replacements {
+        let phrases = if config.general.advanced.system_text_replacements {
             qingjian_core::custom_phrase::merge_replacements(
                 &config.custom_phrases,
                 self.text_replacements
@@ -220,7 +225,7 @@ impl Host {
         tracing::info!(count = latest.len(), "系统文本替换已读取");
         self.text_replacements = latest;
         let config = self.settings.config().clone();
-        if config.general.system_text_replacements {
+        if config.general.advanced.system_text_replacements {
             self.apply_custom_phrases(&config);
         }
     }
@@ -234,7 +239,7 @@ impl Host {
             }
             return;
         }
-        let code = general.learning_language.as_str();
+        let code = general.candidates.learning_language.as_str();
         let Ok(language) = code.parse::<Language>() else {
             tracing::warn!(code, "不认识的学习语言，保持不变");
             return;
@@ -297,14 +302,14 @@ impl Host {
     /// 配置里选的主题，盖上设置里的字号与动画开关。
     fn render_theme(&self, general: &GeneralConfig) -> qingjian_render::Theme {
         let sizes = TextSizes {
-            candidate: general.candidate_font_size.get(),
-            annotation: general.annotation_font_size.get(),
+            candidate: general.display.candidate_font_size.get(),
+            annotation: general.display.annotation_font_size.get(),
         };
         self.themes
             .resolve(general.theme_id(), false)
             .with_text_sizes(sizes)
-            .with_user_font(!general.font.trim().is_empty())
-            .with_animations(general.animations)
+            .with_user_font(!general.display.font.trim().is_empty())
+            .with_animations(general.display.animations)
     }
 
     /// 没有新数据时 flush 是空操作（各表按 dirty 位判断），不会每分钟碰一次磁盘。

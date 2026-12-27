@@ -244,6 +244,7 @@ impl Vocabulary {
 fn language(general: &GeneralConfig) -> Option<Language> {
     (!general.learning_language_off()).then(|| {
         general
+            .candidates
             .learning_language
             .parse::<Language>()
             .unwrap_or(Language::English)

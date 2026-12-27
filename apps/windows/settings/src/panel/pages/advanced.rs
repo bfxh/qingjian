@@ -43,21 +43,21 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "详细日志",
             "排查问题时临时打开，会记下敲的拼音与上屏文字。",
             ToggleSwitch::new()
-                .is_on(g.log_level == LogLevel::Debug)
+                .is_on(g.advanced.log_level == LogLevel::Debug)
                 .on_toggled(context.callback(Message::VerboseLog)),
         ),
         field(
             "学习输入习惯",
             "按你的选择调整候选顺序、记新词与敲错纠正。关掉后不再学，已学的仍参与排序；学习数据在数据目录里。",
             ToggleSwitch::new()
-                .is_on(g.learning)
+                .is_on(g.advanced.learning)
                 .on_toggled(context.callback(Message::Learning)),
         ),
         field(
             "记录输入日志",
             "每次上屏记一行，只写本机、不上传，用于离线评测与个人模型。",
             ToggleSwitch::new()
-                .is_on(g.input_log)
+                .is_on(g.advanced.input_log)
                 .on_toggled(context.callback(Message::InputLog)),
         ),
         field(

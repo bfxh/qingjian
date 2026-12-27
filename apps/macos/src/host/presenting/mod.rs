@@ -336,7 +336,7 @@ impl Host {
         qingjian_render::Mode {
             english,
             traditional: general.traditional() != TraditionalVariant::Off,
-            full_width: !english && general.full_width_punctuation,
+            full_width: !english && general.input.full_width_punctuation,
             scheme: self.scheme_slot.scheme_name(general.scheme()),
         }
     }

@@ -141,7 +141,7 @@ fn partial_section_fills_the_rest_with_defaults() {
     let config: Config = toml::from_str("[general]\npage_size = 7\n").unwrap();
     assert_eq!(config.general.candidates.page_size, 7);
     let mut expected = baseline.general.clone();
-    expected.page_size = 7;
+    expected.candidates.page_size = 7;
     assert_eq!(config.general, expected);
 }
 

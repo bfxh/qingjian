@@ -59,7 +59,7 @@ pub fn advanced(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
     out.push(section_title(ui, theme, tr("advanced.section_config"))?);
     out.push(group(ui, theme, &[row, transfer])?);
 
-    let verbose = general.log_level == LogLevel::Debug;
+    let verbose = general.advanced.log_level == LogLevel::Debug;
     let next = if verbose {
         LogLevel::Info
     } else {
@@ -116,7 +116,7 @@ pub fn advanced(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             tr("advanced.input_log"),
             Some(tr("advanced.input_log_info")),
             ("general", "input_log"),
-            general.input_log,
+            general.advanced.input_log,
             false,
         )?,
         with_notice(

@@ -30,13 +30,13 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
         tr("language.english_mode"),
         Some(tr("language.english_mode_info")),
         ("general", "english_mode"),
-        general.english_mode,
+        general.input.english_mode,
         false,
     )?];
     if Feature::SwitchKeys.here() {
         rows.push(switch_keys(ui, page)?);
     }
-    let third = general.double_shift_input;
+    let third = general.input.double_shift_input;
     let third_names: Vec<&str> = ThirdInputMethod::ALL
         .iter()
         .map(|method| third_input_label(*method))
@@ -66,8 +66,8 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
                 tr("language.default_english_info_new_window")
             }),
             ("general", "default_english"),
-            general.default_english,
-            !general.english_mode,
+            general.input.default_english,
+            !general.input.english_mode,
         )?);
     }
     if Feature::RememberModePerApp.here() {
@@ -77,8 +77,8 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             tr("language.remember_per_app"),
             Some(tr("language.remember_per_app_info")),
             ("general", "remember_mode_per_app"),
-            general.remember_mode_per_app,
-            !general.english_mode,
+            general.input.remember_mode_per_app,
+            !general.input.english_mode,
         )?);
     }
     let only_in_apps = !config.apps.english_candidates_everywhere();
@@ -91,18 +91,22 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             .collect()
     };
     let only = Checkbox::new(only_in_apps, tr("language.english_only_in_apps"))
-        .disabled(!general.english_candidates)
+        .disabled(!general.candidates.english_candidates)
         .build(
             ui,
             theme,
             "english-only-in-apps",
             Message::SetList("apps", "english_candidates_on", apps),
         )?;
-    let switch = bamboo_slip::Switch::new(general.english_candidates).build(
+    let switch = bamboo_slip::Switch::new(general.candidates.english_candidates).build(
         ui,
         theme,
         "english-candidates",
-        Message::set("general", "english_candidates", !general.english_candidates),
+        Message::set(
+            "general",
+            "english_candidates",
+            !general.candidates.english_candidates,
+        ),
     )?;
     rows.push(
         SettingRow::new(tr("language.english_candidates"))
@@ -116,7 +120,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
         page,
         "shift-letter",
         &ShiftLetter::ALL,
-        general.shift_letter,
+        general.input.shift_letter,
         ShiftLetter::label,
         |value| Message::set("general", "shift_letter", value.key()),
     )?;
@@ -134,7 +138,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
         page,
         "full-width",
         &WIDTHS,
-        general.full_width_punctuation,
+        general.input.full_width_punctuation,
         width_label,
         |value| Message::set("general", "full_width_punctuation", value),
     )?;
@@ -149,7 +153,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             page,
             "english-full-width",
             &[false, true],
-            general.english_full_width_punctuation,
+            general.input.english_full_width_punctuation,
             width_label,
             |value| Message::set("general", "english_full_width_punctuation", value),
         )?;
@@ -166,7 +170,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
         tr("language.punct_commits"),
         Some(tr("language.punct_commits_info")),
         ("general", "punct_commits"),
-        general.punct_commits,
+        general.input.punct_commits,
         false,
     )?);
     if Feature::PairPunctuation.here() {
@@ -176,7 +180,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             tr("language.pair_punctuation"),
             Some(tr("language.pair_punctuation_info")),
             ("general", "pair_punctuation"),
-            general.pair_punctuation,
+            general.input.pair_punctuation,
             false,
         )?);
         rows.push(toggle_info(
@@ -185,7 +189,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             tr("language.english_pair_punctuation"),
             Some(tr("language.english_pair_punctuation_info")),
             ("general", "english_pair_punctuation"),
-            general.english_pair_punctuation,
+            general.input.english_pair_punctuation,
             false,
         )?);
     }
@@ -196,7 +200,7 @@ pub fn language(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Render
             tr("language.auto_space"),
             Some(tr("language.auto_space_info")),
             ("general", "auto_space"),
-            general.auto_space,
+            general.candidates.auto_space,
             false,
         )?);
     }

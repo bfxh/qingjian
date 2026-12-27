@@ -58,7 +58,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         bundled_dicts_dir: Some(root.join("data/generated/dicts")),
         dictionaries: config.dictionaries.clone(),
         user: Some(user.clone()),
-        input_log: config.general.input_log,
+        input_log: config.general.advanced.input_log,
         ..AssemblySpec::new(dictionary)
     };
     let mut engine = match assembly::assemble(&spec) {
@@ -70,20 +70,20 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
     engine.set_fuzzy(config.fuzzy.clone());
-    engine.set_shuangpin_raw_preedit(config.general.shuangpin_raw_preedit);
-    engine.set_shuangpin_full_pinyin(config.general.shuangpin_full_pinyin);
-    engine.set_hold_selections(config.general.hold_selections);
+    engine.set_shuangpin_raw_preedit(config.general.schemes.shuangpin_raw_preedit);
+    engine.set_shuangpin_full_pinyin(config.general.schemes.shuangpin_full_pinyin);
+    engine.set_hold_selections(config.general.input.hold_selections);
     engine.set_context_memory(config.model.context_memory_seconds);
-    engine.set_shift_letter_compose(config.general.shift_letter.compose());
-    engine.set_learning(config.general.learning);
+    engine.set_shift_letter_compose(config.general.input.shift_letter.compose());
+    engine.set_learning(config.general.advanced.learning);
     engine.set_auto_phrase(config.auto_phrase.enabled, config.auto_phrase.max_chars);
-    engine.set_chinese_first(config.general.chinese_first);
-    engine.set_spelling_correction(config.general.spelling_correction);
-    engine.set_emoji_limit(usize::from(config.general.emoji.get()));
-    engine.set_kaomoji_limit(usize::from(config.general.kaomoji.get()));
-    engine.set_symbol_limit(usize::from(config.general.symbols.get()));
+    engine.set_chinese_first(config.general.candidates.chinese_first);
+    engine.set_spelling_correction(config.general.candidates.spelling_correction);
+    engine.set_emoji_limit(usize::from(config.general.candidates.emoji.get()));
+    engine.set_kaomoji_limit(usize::from(config.general.candidates.kaomoji.get()));
+    engine.set_symbol_limit(usize::from(config.general.candidates.symbols.get()));
     engine.set_traditional(config.general.traditional());
-    engine.set_english_in_chinese(config.general.english_in_chinese);
+    engine.set_english_in_chinese(config.general.candidates.english_in_chinese);
     engine.set_english_max_in_chinese(config.general.english_max_in_chinese());
     engine.set_english_min_position(config.general.english_min_position());
     engine.set_mode_keys(config.shortcut.mode);

@@ -42,28 +42,35 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
         page,
         "layout",
         &LayoutMode::ALL,
-        general.layout,
+        general.display.layout,
         LayoutMode::label,
         |value| Message::set("general", "layout", value.key()),
     )?;
     let mut layout = SettingRow::new(tr("appearance.layout")).control(layout);
     if Feature::HorizontalGrid.here() {
-        let grid = Checkbox::new(general.horizontal_grid, tr("appearance.horizontal_grid"))
-            .disabled(general.layout != LayoutMode::Horizontal)
-            .build(
-                ui,
-                theme,
-                "grid",
-                Message::set("general", "horizontal_grid", !general.horizontal_grid),
-            )?;
+        let grid = Checkbox::new(
+            general.display.horizontal_grid,
+            tr("appearance.horizontal_grid"),
+        )
+        .disabled(general.display.layout != LayoutMode::Horizontal)
+        .build(
+            ui,
+            theme,
+            "grid",
+            Message::set(
+                "general",
+                "horizontal_grid",
+                !general.display.horizontal_grid,
+            ),
+        )?;
         layout = layout.below(grid);
     }
     if Feature::VerticalReverseAbove.here() {
         let reverse = Checkbox::new(
-            general.vertical_reverse_above,
+            general.display.vertical_reverse_above,
             tr("appearance.reverse_above"),
         )
-        .disabled(general.layout != LayoutMode::Vertical)
+        .disabled(general.display.layout != LayoutMode::Vertical)
         .build(
             ui,
             theme,
@@ -71,20 +78,23 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
             Message::set(
                 "general",
                 "vertical_reverse_above",
-                !general.vertical_reverse_above,
+                !general.display.vertical_reverse_above,
             ),
         )?;
         layout = layout.below(reverse);
     }
     if Feature::GridPageKeys.here() {
-        let paging = Checkbox::new(general.grid_page_keys, tr("appearance.grid_page_keys"))
-            .disabled(general.layout != LayoutMode::Horizontal)
-            .build(
-                ui,
-                theme,
-                "grid-page-keys",
-                Message::set("general", "grid_page_keys", !general.grid_page_keys),
-            )?;
+        let paging = Checkbox::new(
+            general.display.grid_page_keys,
+            tr("appearance.grid_page_keys"),
+        )
+        .disabled(general.display.layout != LayoutMode::Horizontal)
+        .build(
+            ui,
+            theme,
+            "grid-page-keys",
+            Message::set("general", "grid_page_keys", !general.display.grid_page_keys),
+        )?;
         layout = layout.below(paging);
     }
     let layout = layout.build(ui, theme)?;
@@ -93,7 +103,7 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
         page,
         "preedit",
         &PreeditMode::ALL,
-        general.preedit,
+        general.candidates.preedit,
         PreeditMode::label,
         |value| Message::set("general", "preedit", value.key()),
     )?;
@@ -109,7 +119,7 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
         page,
         "renderer",
         &CandidateRenderer::ALL,
-        general.renderer,
+        general.display.renderer,
         CandidateRenderer::label,
         |value| Message::set("general", "renderer", value.key()),
     )?;
@@ -117,11 +127,11 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
         .control(renderer)
         .build(ui, theme)?;
     // 字体与字号只对青简渲染器生效
-    let own = general.renderer == CandidateRenderer::Qingjian;
-    let font_name = if general.font.is_empty() {
+    let own = general.display.renderer == CandidateRenderer::Qingjian;
+    let font_name = if general.display.font.is_empty() {
         tr("common.system_font")
     } else {
-        general.font.as_str()
+        general.display.font.as_str()
     };
     let font = select(ui, page, Popup::Font, (font_name, &[]), 180.0, !own)?;
     let font = SettingRow::new(tr("appearance.font"))
@@ -132,8 +142,8 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
         .control(candidate)
         .build(ui, theme)?;
     let annotation = size(ui, page, SizeKind::Annotation, own)?;
-    let customized = general.candidate_font_size.get().is_some()
-        || general.annotation_font_size.get().is_some()
+    let customized = general.display.candidate_font_size.get().is_some()
+        || general.display.annotation_font_size.get().is_some()
         || general.candidate_font_weight().is_some();
     let reset = Button::new(tr("appearance.reset_sizes"))
         .disabled(!own || !customized)
@@ -171,7 +181,7 @@ pub fn appearance(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, Rend
         page,
         tr("appearance.animations"),
         ("general", "animations"),
-        general.animations,
+        general.display.animations,
     )?;
     out.push(section_title(ui, theme, tr("appearance.section_motion"))?);
     out.push(group(ui, theme, &[animations])?);

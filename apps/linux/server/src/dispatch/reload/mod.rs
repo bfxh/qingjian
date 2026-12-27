@@ -115,36 +115,37 @@ impl Router {
     fn apply_config(&mut self, config: &Config) {
         self.engine.set_fuzzy(config.fuzzy.clone());
         self.engine
-            .set_shuangpin_raw_preedit(config.general.shuangpin_raw_preedit);
+            .set_shuangpin_raw_preedit(config.general.schemes.shuangpin_raw_preedit);
         self.engine
-            .set_shuangpin_full_pinyin(config.general.shuangpin_full_pinyin);
+            .set_shuangpin_full_pinyin(config.general.schemes.shuangpin_full_pinyin);
         self.engine
-            .set_hold_selections(config.general.hold_selections);
+            .set_hold_selections(config.general.input.hold_selections);
         self.engine
             .set_context_memory(config.model.context_memory_seconds);
         self.engine
-            .set_shift_letter_compose(config.general.shift_letter.compose());
-        self.engine.set_learning(config.general.learning);
+            .set_shift_letter_compose(config.general.input.shift_letter.compose());
+        self.engine.set_learning(config.general.advanced.learning);
         self.engine
             .set_auto_phrase(config.auto_phrase.enabled, config.auto_phrase.max_chars);
-        self.engine.set_chinese_first(config.general.chinese_first);
         self.engine
-            .set_spelling_correction(config.general.spelling_correction);
+            .set_chinese_first(config.general.candidates.chinese_first);
         self.engine
-            .set_english_in_chinese(config.general.english_in_chinese);
+            .set_spelling_correction(config.general.candidates.spelling_correction);
+        self.engine
+            .set_english_in_chinese(config.general.candidates.english_in_chinese);
         self.engine
             .set_english_max_in_chinese(config.general.english_max_in_chinese());
         self.engine
             .set_english_min_position(config.general.english_min_position());
         self.engine
-            .set_emoji_limit(usize::from(config.general.emoji.get()));
+            .set_emoji_limit(usize::from(config.general.candidates.emoji.get()));
         self.engine
-            .set_kaomoji_limit(usize::from(config.general.kaomoji.get()));
+            .set_kaomoji_limit(usize::from(config.general.candidates.kaomoji.get()));
         self.engine
-            .set_symbol_limit(usize::from(config.general.symbols.get()));
+            .set_symbol_limit(usize::from(config.general.candidates.symbols.get()));
         self.engine.set_traditional(config.general.traditional());
         self.engine
-            .set_half_width_symbols(&config.general.half_width_symbols);
+            .set_half_width_symbols(&config.general.input.half_width_symbols);
         self.engine.set_mode_keys(config.shortcut.mode);
         if let Err(error) = self
             .engine

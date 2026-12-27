@@ -474,7 +474,7 @@ fn build_engine(args: &Args) -> Result<Engine, CliError> {
     // `--shuangpin` 写的是 [general] scheme，off 就是全拼
     let custom = load_shuangpin_scheme(args)?;
     if let Some(scheme) = args.shuangpin.as_ref().filter(|_| custom.is_none()) {
-        config.general.scheme = if scheme == "off" {
+        config.general.schemes.scheme = if scheme == "off" {
             Scheme::Pinyin.key().to_owned()
         } else {
             scheme.clone()
@@ -494,7 +494,7 @@ fn build_engine(args: &Args) -> Result<Engine, CliError> {
         None => engine.set_shuangpin(scheme.shuangpin()),
     }
     engine.set_shuangpin_full_pinyin(
-        args.shuangpin_full_pinyin || config.general.shuangpin_full_pinyin,
+        args.shuangpin_full_pinyin || config.general.schemes.shuangpin_full_pinyin,
     );
     engine.set_zhuyin_mode(scheme == Scheme::Zhuyin);
     engine.set_nine_key(args.nine_key);
@@ -506,7 +506,7 @@ fn build_engine(args: &Args) -> Result<Engine, CliError> {
         tracing::info!(table = %path.display(), "code scheme loaded");
     }
     engine.set_aux_code_key(config.general.aux_code_key(), config.general.page_keys());
-    engine.set_aux_keep_empty(config.general.aux_code_keep_empty);
+    engine.set_aux_keep_empty(config.general.schemes.aux_code_keep_empty);
     if !args.aux_table.is_empty() {
         let mut tables: Vec<Arc<dyn AuxCodeLookup>> = Vec::new();
         for path in &args.aux_table {

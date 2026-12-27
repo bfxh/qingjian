@@ -27,6 +27,7 @@ pub fn init(mtm: MainThreadMarker, info: &BundleInfo) -> Result<(), HostError> {
         None
     } else {
         general
+            .candidates
             .learning_language
             .parse::<Language>()
             .ok()

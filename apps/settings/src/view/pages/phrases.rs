@@ -81,7 +81,7 @@ pub fn phrases(ui: &mut Ui<Message>, page: &Page) -> Result<Vec<NodeId>, RenderE
             tr("phrases.system_replacements"),
             Some(tr("phrases.system_replacements_info")),
             ("general", "system_text_replacements"),
-            config.general.system_text_replacements,
+            config.general.advanced.system_text_replacements,
             false,
         )?;
         out.push(section_title(ui, theme, tr("phrases.section_system"))?);

@@ -177,7 +177,7 @@ impl<'a> TextField<'a> {
             self.edit.text().len(),
             &on_edit,
         );
-        let node = paint::frame(ui, theme, &self, state, focused, multiline, key, view)?;
+        let node = self.frame(ui, theme, state, focused, multiline, key, view)?;
         input::wire(
             ui, key, &self, multiline, on_edit, on_commit, on_cancel, node,
         );

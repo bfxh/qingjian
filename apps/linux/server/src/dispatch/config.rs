@@ -97,7 +97,7 @@ impl From<&Config> for RouterConfig {
     fn from(config: &Config) -> Self {
         Self {
             page_size: config.general.page_size(),
-            preedit: config.general.preedit,
+            preedit: config.general.candidates.preedit,
             cloud_slots: if config.predict.enabled {
                 config.predict.slots
             } else {
@@ -106,24 +106,24 @@ impl From<&Config> for RouterConfig {
             cloud_enabled: config.predict.enabled,
             predict: config.shortcut.predict,
             commit_keys: config.shortcut.commit_keys(),
-            layout: config.general.layout,
+            layout: config.general.display.layout,
             appearance: config.general.appearance(),
             page_keys: config.general.page_keys(),
-            english_candidates: config.general.english_candidates,
-            english_mode: config.general.english_mode,
-            default_english: config.general.default_english,
+            english_candidates: config.general.candidates.english_candidates,
+            english_mode: config.general.input.english_mode,
+            default_english: config.general.input.default_english,
             switch_mode: config.shortcut.switch_mode,
-            shift_letter_compose: config.general.shift_letter.compose(),
-            full_width: config.general.full_width_punctuation,
-            english_full_width: config.general.english_full_width_punctuation,
-            punct_commits: config.general.punct_commits,
+            shift_letter_compose: config.general.input.shift_letter.compose(),
+            full_width: config.general.input.full_width_punctuation,
+            english_full_width: config.general.input.english_full_width_punctuation,
+            punct_commits: config.general.input.punct_commits,
             apps: config.apps.clone(),
             translation_keys: {
                 let (first, second) = config.shortcut.translation_keys();
                 (first.into(), second.into())
             },
             translate_selection: config.shortcut.translate_selection,
-            translation_pos: config.general.translation_pos,
+            translation_pos: config.general.candidates.translation_pos,
         }
     }
 }

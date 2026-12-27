@@ -22,7 +22,7 @@ impl Settings {
             FieldId::BaseUrl => predict.base_url.clone(),
             FieldId::Model => predict.model.clone(),
             FieldId::ApiKey => String::new(),
-            FieldId::HalfWidthSymbols => self.config.general.half_width_symbols.clone(),
+            FieldId::HalfWidthSymbols => self.config.general.input.half_width_symbols.clone(),
             FieldId::FuzzyCustom => self.config.fuzzy.custom.join(" "),
             FieldId::VocabularySearch => String::new(),
             FieldId::PhraseCode | FieldId::PhraseWeight | FieldId::PhraseText => return,
@@ -57,7 +57,7 @@ impl Settings {
                         symbols.push(c);
                     }
                 }
-                if symbols != self.config.general.half_width_symbols {
+                if symbols != self.config.general.input.half_width_symbols {
                     self.write("general", id.key(), symbols);
                 }
             }

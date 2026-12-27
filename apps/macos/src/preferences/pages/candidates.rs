@@ -183,33 +183,37 @@ impl CandidatesPage {
         );
         select(
             &self.layout_mode,
-            LayoutMode::ALL.iter().position(|l| *l == general.layout),
+            LayoutMode::ALL
+                .iter()
+                .position(|l| *l == general.display.layout),
         );
-        set_checked(&self.horizontal_grid, general.horizontal_grid);
+        set_checked(&self.horizontal_grid, general.display.horizontal_grid);
         self.horizontal_grid
-            .setEnabled(general.layout == LayoutMode::Horizontal);
+            .setEnabled(general.display.layout == LayoutMode::Horizontal);
         select(
             &self.renderer,
             CandidateRenderer::ALL
                 .iter()
-                .position(|r| *r == general.renderer),
+                .position(|r| *r == general.display.renderer),
         );
-        self.font.sync(&general.font);
+        self.font.sync(&general.display.font);
         let theme = themes.resolve(general.theme_id(), false);
         set_size(
             &self.candidate_size,
-            general.candidate_font_size,
+            general.display.candidate_font_size,
             theme.theme_size("candidate"),
         );
         set_size(
             &self.annotation_size,
-            general.annotation_font_size,
+            general.display.annotation_font_size,
             theme.theme_size("annotation"),
         );
-        set_checked(&self.animations, general.animations);
+        set_checked(&self.animations, general.display.animations);
         select(
             &self.preedit,
-            PreeditMode::ALL.iter().position(|p| *p == general.preedit),
+            PreeditMode::ALL
+                .iter()
+                .position(|p| *p == general.candidates.preedit),
         );
     }
 }

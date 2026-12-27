@@ -65,7 +65,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "候选词右侧显示哪种语言的译词，只列出装了释义表的语言；「不显示译文」同时关掉生词标记与释义兜底。",
             string_combo(
                 &LANGUAGES,
-                &g.learning_language,
+                &g.candidates.learning_language,
                 context.callback(Message::LearningLanguage),
             ),
         ),
@@ -73,7 +73,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "译词显示词性",
             "关掉后候选旁只显示译词，不显示 v. / n. / adj. 等标注（develop 而非 v. develop）。译文选「不显示译文」时此项无效。",
             ToggleSwitch::new()
-                .is_on(g.translation_pos)
+                .is_on(g.candidates.translation_pos)
                 .is_enabled(!g.learning_language_off())
                 .on_toggled(context.callback(Message::TranslationPos)),
         ),
@@ -83,7 +83,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             NumberBox::new()
                 .minimum(1.0)
                 .maximum(MAX_PAGE_SIZE as f64)
-                .value(g.page_size as f64)
+                .value(g.candidates.page_size as f64)
                 .on_value_changed(context.callback(Message::PageSize)),
         ),
         field(
@@ -101,7 +101,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "双拼在输入框显示原始按键",
             "勾上后双拼模式下输入框（光标处）显示敲击的英文字母，回车可直接上屏；候选窗口顶部的拼音行照旧显示解码全拼。",
             ToggleSwitch::new()
-                .is_on(g.shuangpin_raw_preedit)
+                .is_on(g.schemes.shuangpin_raw_preedit)
                 .is_enabled(g.scheme().is_shuangpin())
                 .on_toggled(context.callback(Message::ShuangpinRawPreedit)),
         ),
@@ -128,7 +128,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "有对应 emoji 的词后面跟一两个（kaixin → 开心 😄），这里限一次最多几个；「不显示」时候选里只有字词。",
             ComboBox::new()
                 .items_source(EmojiCount::LABELS.iter().copied())
-                .selected_index(Some(usize::from(g.emoji.get())))
+                .selected_index(Some(usize::from(g.candidates.emoji.get())))
                 .on_selection_changed(context.callback(Message::Emoji)),
         ),
         field(
@@ -136,7 +136,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "有对应颜文字的词后面跟一个（ku → 哭 (T_T)），这里限一次最多几个。",
             ComboBox::new()
                 .items_source(EmojiCount::LABELS.iter().copied())
-                .selected_index(Some(usize::from(g.kaomoji.get())))
+                .selected_index(Some(usize::from(g.candidates.kaomoji.get())))
                 .on_selection_changed(context.callback(Message::Kaomoji)),
         ),
         field(
@@ -144,35 +144,35 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "有对应符号的词后面跟一两个（yuedengyu → 约等于 ≈，alpha → α），这里限一次最多几个。",
             ComboBox::new()
                 .items_source(EmojiCount::LABELS.iter().copied())
-                .selected_index(Some(usize::from(g.symbols.get())))
+                .selected_index(Some(usize::from(g.candidates.symbols.get())))
                 .on_selection_changed(context.callback(Message::Symbols)),
         ),
         field(
             "中文模式标点转全角",
             "没在打拼音时敲 , . ? ! 等出「，。？！」，数字后面的点保持半角；悬浮状态条的「，。」格也能切，切的是当前模式那份。",
             ToggleSwitch::new()
-                .is_on(g.full_width_punctuation)
+                .is_on(g.input.full_width_punctuation)
                 .on_toggled(context.callback(Message::FullWidthPunctuation)),
         ),
         field(
             "英文模式标点转全角",
             "中英各记一份，缺省英文半角。",
             ToggleSwitch::new()
-                .is_on(g.english_full_width_punctuation)
+                .is_on(g.input.english_full_width_punctuation)
                 .on_toggled(context.callback(Message::EnglishFullWidthPunctuation)),
         ),
         field(
             "组句中标点先上屏候选",
             "打拼音时敲 , . ? ! 等先把高亮候选上屏、再补该标点（nihao, 一气打完「你好，」）；关掉后标点进英文直输段（老行为）。",
             ToggleSwitch::new()
-                .is_on(g.punct_commits)
+                .is_on(g.input.punct_commits)
                 .on_toggled(context.callback(Message::PunctCommits)),
         ),
         field(
             "英文候选与补全",
             "Tab 或方向键选词；空格、回车、标点仍原样上屏敲的字母，不选词时与直接打字一样。",
             ToggleSwitch::new()
-                .is_on(g.english_candidates)
+                .is_on(g.candidates.english_candidates)
                 .on_toggled(context.callback(Message::EnglishCandidates)),
         ),
         field(
@@ -180,29 +180,29 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "Chrome、Edge、微信、QQ、Word、记事本等；别的应用（终端、代码编辑器、Photoshop 这类靠单键快捷键的软件）里字母原样交给应用。名单可在配置文件里改。",
             ToggleSwitch::new()
                 .is_on(english_only_in_apps)
-                .is_enabled(g.english_candidates)
+                .is_enabled(g.candidates.english_candidates)
                 .on_toggled(context.callback(Message::EnglishOnlyInApps)),
         ),
         field(
             "输入拼音时也给英文词和补全",
             "整段是英文词（hello）或像英文词的开头（compa → company）时给英文候选；关掉就只出中文，英文模式不受影响。",
             ToggleSwitch::new()
-                .is_on(g.english_in_chinese)
+                .is_on(g.candidates.english_in_chinese)
                 .on_toggled(context.callback(Message::EnglishInChinese)),
         ),
         field(
             "输入拼音时中文候选排在英文词前面",
             "开着时整段输入是英文词时（hello、key）英文词排第二，空格上屏的仍是中文；关着（缺省）拼音不成立的输入英文词排第一。",
             ToggleSwitch::new()
-                .is_on(g.chinese_first)
-                .is_enabled(g.english_in_chinese)
+                .is_on(g.candidates.chinese_first)
+                .is_enabled(g.candidates.english_in_chinese)
                 .on_toggled(context.callback(Message::ChineseFirst)),
         ),
         field(
             "中文模式下的 Shift + 字母",
             "「交给应用」是临时打英文（与以前一致）：拼音先上屏，这个键归应用；\
              「进组句」把它收进拼音缓冲区，匹配时按小写算，所以 Cpan 与 cpan 一样能出「C盘」。",
-            shift_letter_combo(g.shift_letter, context.callback(Message::ShiftLetter)),
+            shift_letter_combo(g.input.shift_letter, context.callback(Message::ShiftLetter)),
         ),
         field(
             "中英切换键",
@@ -218,7 +218,7 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
                 .selected_index(
                     NumpadDigit::ALL
                         .iter()
-                        .position(|mode| *mode == g.numpad_digit),
+                        .position(|mode| *mode == g.input.numpad_digit),
                 )
                 .on_selection_changed(context.callback(Message::NumpadDigit)),
         ),
@@ -226,23 +226,23 @@ pub(crate) fn view(settings: &Settings, context: &mut ViewContext<Settings>) -> 
             "启用内置英文模式",
             "关掉后青简固定中文模式：切换键与任务栏、悬浮状态条上的「中」「英」按钮都不再切到英文，需要英文时用系统快捷键（Win + Space）切到别的输入法。",
             ToggleSwitch::new()
-                .is_on(g.english_mode)
+                .is_on(g.input.english_mode)
                 .on_toggled(context.callback(Message::EnglishMode)),
         ),
         field(
             "默认英文模式",
             "青简启动时使用英文；按应用记忆时，没有记录的应用也从英文开始。更改这两项会重置已记住的状态。",
             ToggleSwitch::new()
-                .is_on(g.default_english)
-                .is_enabled(g.english_mode)
+                .is_on(g.input.default_english)
+                .is_enabled(g.input.english_mode)
                 .on_toggled(context.callback(Message::DefaultEnglish)),
         ),
         field(
             "按应用记住中英模式",
             "切回应用时恢复它上次的中英状态，同一应用的窗口共用。重启青简后重新使用默认模式；关掉则所有应用共用一份。",
             ToggleSwitch::new()
-                .is_on(g.remember_mode_per_app)
-                .is_enabled(g.english_mode)
+                .is_on(g.input.remember_mode_per_app)
+                .is_enabled(g.input.english_mode)
                 .on_toggled(context.callback(Message::RememberModePerApp)),
         ),
     ];

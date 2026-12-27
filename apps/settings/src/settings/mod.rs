@@ -232,8 +232,8 @@ impl Settings {
         self.themes
             .resolve(id, self.candidate_dark())
             .with_text_sizes(TextSizes::new(
-                general.candidate_font_size.0,
-                general.annotation_font_size.0,
+                general.display.candidate_font_size.0,
+                general.display.annotation_font_size.0,
             ))
             .with_candidate_weight(general.candidate_font_weight())
     }
@@ -251,8 +251,8 @@ impl Settings {
     pub fn size(&self, kind: SizeKind) -> f32 {
         let general = &self.config.general;
         let (own, name) = match kind {
-            SizeKind::Candidate => (general.candidate_font_size, "candidate"),
-            SizeKind::Annotation => (general.annotation_font_size, "annotation"),
+            SizeKind::Candidate => (general.display.candidate_font_size, "candidate"),
+            SizeKind::Annotation => (general.display.annotation_font_size, "annotation"),
         };
         own.get()
             .or_else(|| self.theme(general.theme_id()).theme_size(name))

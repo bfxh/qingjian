@@ -38,7 +38,7 @@ pub fn preview(ui: &mut Ui<Message>, page: &Page) -> Result<NodeId, RenderError>
     let image = settings.previews.borrow_mut().fitted(
         &theme,
         settings.candidate_dark(),
-        general.layout == LayoutMode::Horizontal,
+        general.display.layout == LayoutMode::Horizontal,
         5,
         page.scale,
         [
