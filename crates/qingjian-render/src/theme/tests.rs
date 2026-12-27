@@ -120,8 +120,7 @@ fn text_sizes_scale_styles_and_rows() {
     assert_eq!(sized.with_dark(true).font("candidate").size, 26.0);
     // 在样式上写死的字号（手机候选条）按同一比例缩放
     let inline: FontRef =
-        serde_json::from_str(r#"{ "base": "candidate", "size": 19, "line_height": 23 }"#)
-            .unwrap();
+        serde_json::from_str(r#"{ "base": "candidate", "size": 19, "line_height": 23 }"#).unwrap();
     assert_eq!(theme.font_ref(&inline).size, 19.0);
     assert_eq!(sized.font_ref(&inline).size, 19.0 * ratio);
     assert_eq!(sized.font_ref(&inline).line_height, 23.0 * ratio);
@@ -147,8 +146,7 @@ fn candidate_weight_overrides_the_candidate_style_only() {
     let semibold: FontRef =
         serde_json::from_str(r#"{ "base": "candidate", "weight": "semibold" }"#).unwrap();
     assert_eq!(bold.font_ref(&semibold).weight, FontWeight(600));
-    let sized: FontRef =
-        serde_json::from_str(r#"{ "base": "candidate", "size": 19 }"#).unwrap();
+    let sized: FontRef = serde_json::from_str(r#"{ "base": "candidate", "size": 19 }"#).unwrap();
     assert_eq!(bold.font_ref(&sized).weight, FontWeight(700));
     assert_eq!(
         theme.with_candidate_weight(None).font("candidate"),

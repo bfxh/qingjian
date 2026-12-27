@@ -1,7 +1,7 @@
 //! 主题元信息访问器：id / 显示名 / 作者 / 许可证、锁定外观、动画开关与键盘圆角。
 
-use super::file::{LockedAppearance, ThemeFile};
 use super::Theme;
+use super::file::{LockedAppearance, ThemeFile};
 
 impl Theme {
     pub(crate) fn animations(&self) -> bool {

@@ -8,8 +8,8 @@ use std::path::Path;
 
 use qingjian_core::TraditionalVariant;
 use qingjian_platform::{
-    Appearance, CandidateRenderer, Config, EmojiCount, FontSize, KeyHintMode, LayoutMode,
-    LogLevel, NumpadDigit, PreeditMode, ShiftLetter, ThirdInputMethod,
+    Appearance, CandidateRenderer, Config, EmojiCount, FontSize, KeyHintMode, LayoutMode, LogLevel,
+    NumpadDigit, PreeditMode, ShiftLetter, ThirdInputMethod,
 };
 
 fn fixture() -> String {
@@ -77,7 +77,10 @@ fn golden_fixture_loads_with_every_key_asserted() {
     assert!(!general.input.english_mode);
     assert!(general.input.default_english);
     assert!(general.input.remember_mode_per_app);
-    assert_eq!(general.input.double_shift_input, ThirdInputMethod::Vietnamese);
+    assert_eq!(
+        general.input.double_shift_input,
+        ThirdInputMethod::Vietnamese
+    );
     assert!(!general.input.full_width_punctuation);
     assert!(general.input.english_full_width_punctuation);
     assert!(!general.input.pair_punctuation);

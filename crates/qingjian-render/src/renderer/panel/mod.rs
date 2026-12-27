@@ -254,7 +254,9 @@ impl Renderer {
         canvas.add(
             close,
             Visual::Box(BoxPaint {
-                fill: Some(bamboo_slip::Fill::Solid(theme.color(&spec.paint.close_fill))),
+                fill: Some(bamboo_slip::Fill::Solid(
+                    theme.color(&spec.paint.close_fill),
+                )),
                 border: None,
                 radius: close_size / 2.0,
             }),
@@ -331,7 +333,10 @@ impl Renderer {
                 );
                 canvas.add(
                     underline,
-                    Visual::solid(theme.color(&spec.paint.underline_color), underline.height / 2.0),
+                    Visual::solid(
+                        theme.color(&spec.paint.underline_color),
+                        underline.height / 2.0,
+                    ),
                 )?;
             }
             canvas.hits.push(

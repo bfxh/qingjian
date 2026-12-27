@@ -58,7 +58,9 @@ fn panel_empty_frame_renders_without_panic() {
         return;
     };
     let theme = Theme::light();
-    let rendered = renderer.render_panel(&PanelFrame::default(), &theme, 2.0).unwrap();
+    let rendered = renderer
+        .render_panel(&PanelFrame::default(), &theme, 2.0)
+        .unwrap();
     assert!(rendered.content_width > 0 && rendered.content_height > 0);
 }
 
@@ -74,8 +76,14 @@ fn panel_zero_rows_long_text_emoji_and_combining_char_render() {
         groups: vec!["搜索".to_owned()],
         sections: vec!["分类".to_owned()],
         cells: vec![
-            Some(PanelCell { text: long, name: None }),
-            Some(PanelCell { text: "a".to_owned(), name: Some("单字".to_owned()) }),
+            Some(PanelCell {
+                text: long,
+                name: None,
+            }),
+            Some(PanelCell {
+                text: "a".to_owned(),
+                name: Some("单字".to_owned()),
+            }),
             Some(PanelCell {
                 text: "🙂あ̃".to_owned(),
                 name: None,
@@ -116,14 +124,18 @@ fn frame_with_zero_candidates_renders() {
     };
     let theme = Theme::light();
     let empty = Frame::default();
-    let rendered = renderer.render(&empty, Layout::Vertical, &theme, 2.0).unwrap();
+    let rendered = renderer
+        .render(&empty, Layout::Vertical, &theme, 2.0)
+        .unwrap();
     assert!(rendered.pixmap.width() > 0);
     // 单个字的极窄窗口也能画出来
     let narrow = Frame {
         rows: vec![qingjian_render::Row::plain(0, "a")],
         ..Frame::default()
     };
-    let narrow = renderer.render(&narrow, Layout::Vertical, &theme, 2.0).unwrap();
+    let narrow = renderer
+        .render(&narrow, Layout::Vertical, &theme, 2.0)
+        .unwrap();
     assert!(narrow.pixmap.width() > 0);
 }
 
@@ -155,7 +167,10 @@ fn two_threads_render_independently_without_panic() {
                 rendered.pixmap.data().to_vec()
             }));
         }
-        handles.into_iter().map(|handle| handle.join().unwrap()).collect()
+        handles
+            .into_iter()
+            .map(|handle| handle.join().unwrap())
+            .collect()
     });
     assert_eq!(outputs[0], outputs[1]);
 }

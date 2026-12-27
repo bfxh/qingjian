@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use bamboo_slip::{Color, Pixmap, SvgImage};
 
-use super::file::ColorRef;
 use super::Theme;
+use super::file::ColorRef;
 
 impl Theme {
     /// 主题变量按当前外观取的颜色（`surface`、`accent`…）；没有这个变量时为 `None`。
@@ -21,10 +21,11 @@ impl Theme {
     pub(crate) fn color(&self, color: &ColorRef) -> Color {
         match color {
             ColorRef::Literal(color) => *color,
-            ColorRef::Variable(name) => self.file.variables.get(name).map_or(
-                Color::rgba(0, 0, 0, 0),
-                |value| value.get(self.dark).0,
-            ),
+            ColorRef::Variable(name) => self
+                .file
+                .variables
+                .get(name)
+                .map_or(Color::rgba(0, 0, 0, 0), |value| value.get(self.dark).0),
         }
     }
 

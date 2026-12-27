@@ -5,10 +5,10 @@ use std::sync::Arc;
 
 use bamboo_slip::{FamilyTable, FontSpec};
 
+use super::Theme;
 use super::assets::Assets;
 use super::file::FontRef;
 use super::text_sizes;
-use super::Theme;
 
 /// 引用不到的文字样式退回这个（点）。
 const FALLBACK_FONT: FontSpec = FontSpec::new(16.0, 19.0);
@@ -21,8 +21,7 @@ impl Theme {
 
     /// 设置里的候选字号相对主题的比例：表格行高与键位提示键盘跟着它缩放。
     pub(crate) fn candidate_scale(&self) -> f32 {
-        self.sizes
-            .ratio("candidate", |name| self.theme_size(name))
+        self.sizes.ratio("candidate", |name| self.theme_size(name))
     }
 
     /// 主题自己写的字号（不算设置里的）：设置界面拿它当字号框的初始值。

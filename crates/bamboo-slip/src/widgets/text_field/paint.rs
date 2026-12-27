@@ -24,7 +24,8 @@ impl<'a> TextField<'a> {
     ) -> Result<NodeId, RenderError> {
         let colors = &theme.colors;
         let line_height = self.style(theme, colors.text).line_height;
-        let tall = |rows: usize| rows.max(1) as f32 * line_height + theme.px(MULTILINE_PADDING * 2.0);
+        let tall =
+            |rows: usize| rows.max(1) as f32 * line_height + theme.px(MULTILINE_PADDING * 2.0);
         let (height, min_height, vertical) = if multiline {
             (None, tall(self.rows), MULTILINE_PADDING)
         } else if self.filled {
@@ -41,53 +42,53 @@ impl<'a> TextField<'a> {
 
         let mut children = Vec::new();
         if let Some(icon) = self.icon.clone() {
-        let side = theme.px(13.0);
-        children.push(ui.scene().node(
-            centered(side, side),
-            Visual::Icon {
-                icon,
-                size: side,
-                color: colors.secondary,
-            },
-            &[],
-        )?);
-    }
-    children.push(view);
-    if theme.input_underline && focused {
-        children.push(underline_bar(ui, theme, colors.accent)?);
-    }
+            let side = theme.px(13.0);
+            children.push(ui.scene().node(
+                centered(side, side),
+                Visual::Icon {
+                    icon,
+                    size: side,
+                    color: colors.secondary,
+                },
+                &[],
+            )?);
+        }
+        children.push(view);
+        if theme.input_underline && focused {
+            children.push(underline_bar(ui, theme, colors.accent)?);
+        }
 
-    let node = ui.scene().node(
-        Style {
-            padding: padding(theme, vertical, if self.filled { 9.0 } else { 8.0 }),
-            size: size(self.width.map(|width| theme.px(width)), height),
-            min_size: Size {
-                width: LengthPercentageAuto::auto(),
-                height: LengthPercentageAuto::length(min_height),
+        let node = ui.scene().node(
+            Style {
+                padding: padding(theme, vertical, if self.filled { 9.0 } else { 8.0 }),
+                size: size(self.width.map(|width| theme.px(width)), height),
+                min_size: Size {
+                    width: LengthPercentageAuto::auto(),
+                    height: LengthPercentageAuto::length(min_height),
+                },
+                max_size: Size {
+                    width: LengthPercentageAuto::auto(),
+                    height: max_height,
+                },
+                flex_shrink: 0.0,
+                align_items: if multiline {
+                    AlignItems::STRETCH
+                } else {
+                    AlignItems::CENTER
+                },
+                ..row(theme, 7.0)
             },
-            max_size: Size {
-                width: LengthPercentageAuto::auto(),
-                height: max_height,
-            },
-            flex_shrink: 0.0,
-            align_items: if multiline {
-                AlignItems::STRETCH
-            } else {
-                AlignItems::CENTER
-            },
-            ..row(theme, 7.0)
-        },
-        paint,
-        &children,
-    )?;
-    ui.fade(node, key, theme.hover, Easing::Ease);
-    if theme.input_underline {
-        ui.scene().set_clip(node, theme.px(theme.radius));
-    }
-    if self.disabled {
-        ui.scene().set_opacity(node, DISABLED_OPACITY);
-    }
-    Ok(node)
+            paint,
+            &children,
+        )?;
+        ui.fade(node, key, theme.hover, Easing::Ease);
+        if theme.input_underline {
+            ui.scene().set_clip(node, theme.px(theme.radius));
+        }
+        if self.disabled {
+            ui.scene().set_opacity(node, DISABLED_OPACITY);
+        }
+        Ok(node)
     }
 }
 

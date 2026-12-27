@@ -1,8 +1,8 @@
-use super::*;
 use super::super::{
     CandidateRenderer, EmojiCount, FontSize, KeyHintMode, LayoutMode, LogLevel, NumpadDigit,
     PreeditMode, ShiftLetter, ThirdInputMethod,
 };
+use super::*;
 
 #[test]
 fn horizontal_grid_is_off_unless_switched_on() {
@@ -69,7 +69,10 @@ fn double_shift_third_input_defaults_off() {
         ThirdInputMethod::Off
     );
     let general: GeneralConfig = toml::from_str("double_shift_input = \"vietnamese\"\n").unwrap();
-    assert_eq!(general.input.double_shift_input, ThirdInputMethod::Vietnamese);
+    assert_eq!(
+        general.input.double_shift_input,
+        ThirdInputMethod::Vietnamese
+    );
 }
 
 #[test]

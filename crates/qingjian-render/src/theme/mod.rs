@@ -151,7 +151,10 @@ impl Theme {
 
     /// 同一主题换上设置里的字号。
     pub fn with_text_sizes(&self, sizes: TextSizes) -> Self {
-        Self { sizes, ..self.clone() }
+        Self {
+            sizes,
+            ..self.clone()
+        }
     }
 
     /// 同一主题换上设置里的候选字字重（100–900）；`None` 用主题的。

@@ -38,7 +38,11 @@ pub(super) fn problems(file: &ThemeFile) -> Vec<String> {
     ] {
         check.font(font, "panel");
     }
-    for fill in [&panel.paint.background, &panel.paint.pill_fill, &panel.paint.highlight] {
+    for fill in [
+        &panel.paint.background,
+        &panel.paint.pill_fill,
+        &panel.paint.highlight,
+    ] {
         for color in fill.colors() {
             check.spec(color, "panel");
         }

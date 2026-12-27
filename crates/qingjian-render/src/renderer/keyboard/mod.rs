@@ -132,7 +132,10 @@ impl Renderer {
                 },
                 ..Style::default()
             },
-            Visual::solid(theme.color(&spec.paint.background), m.px(spec.metrics.radius)),
+            Visual::solid(
+                theme.color(&spec.paint.background),
+                m.px(spec.metrics.radius),
+            ),
             &keys,
         )?;
         let effects = spec

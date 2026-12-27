@@ -236,11 +236,7 @@ impl GeneralConfig {
     pub fn aux_code_key(&self) -> char {
         let mut chars = self.schemes.aux_code_key.chars();
         match (chars.next(), chars.next()) {
-            (Some(key), None)
-                if qingjian_core::is_valid_aux_code_key(key, self.page_keys()) =>
-            {
-                key
-            }
+            (Some(key), None) if qingjian_core::is_valid_aux_code_key(key, self.page_keys()) => key,
             _ => qingjian_core::DEFAULT_AUX_CODE_KEY,
         }
     }
@@ -249,9 +245,7 @@ impl GeneralConfig {
     pub fn candidate_font_weight(&self) -> Option<u16> {
         (100..=900)
             .contains(&self.display.candidate_font_weight)
-            .then(|| {
-                ((self.display.candidate_font_weight + 50) / 100 * 100).min(900)
-            })
+            .then(|| ((self.display.candidate_font_weight + 50) / 100 * 100).min(900))
     }
 
     /// 夹到合法范围的每页候选数。

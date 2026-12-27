@@ -62,7 +62,10 @@ pub(super) fn draw(
     info_top: f32,
 ) -> Result<TextBox, RenderError> {
     let spec = &m.theme.file().panel;
-    let item = m.style(m.theme.font_ref(&spec.fonts.wide_item_font), &spec.paint.text);
+    let item = m.style(
+        m.theme.font_ref(&spec.fonts.wide_item_font),
+        &spec.paint.text,
+    );
     let row_height = m.px(spec.metrics.cell);
     let row_top = area.y + area.height - row_height;
 

@@ -331,7 +331,10 @@ fn font_sizes_and_animations_parse_and_default() {
     )
     .unwrap();
     assert_eq!(config.general.display.candidate_font_size.get(), Some(20.0));
-    assert_eq!(config.general.display.annotation_font_size.get(), Some(13.5));
+    assert_eq!(
+        config.general.display.annotation_font_size.get(),
+        Some(13.5)
+    );
     assert!(!config.general.display.animations);
     let default = Config::default();
     assert_eq!(default.general.display.candidate_font_size.get(), None);

@@ -2,11 +2,11 @@
 //!
 //! 这些测试锁住拆分前的既有行为；改结构后断言值不允许变绿以外的调整。
 
-use super::*;
 use super::super::{
     CandidateRenderer, EmojiCount, FontSize, KeyHintMode, LayoutMode, LogLevel, NumpadDigit,
     PreeditMode, ShiftLetter, ThirdInputMethod,
 };
+use super::*;
 // ── 拆分等价性 characterization：64 个 `[general]` 键的缺省值逐键断言，不抽样。 ──
 
 /// 空分节读进来的配置：每个键都应落到反序列化缺省值。
@@ -103,7 +103,10 @@ fn every_general_key_has_its_document_default_when_omitted() {
     assert_eq!(parsed, empty);
 
     // `Default` impl 的两条非平凡缺省单独锁住：运行时由 `Config::load` 的迁移路径补齐。
-    assert_eq!(GeneralConfig::default().display.appearance, Some(Appearance::System));
+    assert_eq!(
+        GeneralConfig::default().display.appearance,
+        Some(Appearance::System)
+    );
     assert_eq!(
         GeneralConfig::default().advanced.traditional_variant,
         TraditionalVariant::Off.key()
@@ -129,10 +132,9 @@ fn wrong_type_general_key_is_an_error() {
 /// 越界数值由取值方法夹回合法范围，原始字段保留写进来的值。
 #[test]
 fn out_of_range_values_are_clamped_by_accessors() {
-    let general: GeneralConfig = toml::from_str(
-        "page_size = 42\nenglish_max_in_chinese = 99\nenglish_min_position = 0\n",
-    )
-    .unwrap();
+    let general: GeneralConfig =
+        toml::from_str("page_size = 42\nenglish_max_in_chinese = 99\nenglish_min_position = 0\n")
+            .unwrap();
     assert_eq!(general.page_size(), MAX_PAGE_SIZE);
     assert_eq!(
         general.english_max_in_chinese(),
