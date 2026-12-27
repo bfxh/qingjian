@@ -89,53 +89,6 @@ impl Default for InputSettings {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::InputSettings;
-    use crate::config::KeyCombo;
-
-    #[test]
-    fn old_server_settings_disable_the_new_preserved_shortcut() {
-        let input = InputSettings {
-            predict: Some(KeyCombo::PREDICT_DEFAULT),
-            single_chars: Some(KeyCombo::SINGLE_CHARS_DEFAULT),
-            next_word: Some(KeyCombo::NEXT_WORD_DEFAULT),
-            ..InputSettings::default()
-        };
-        let mut wire = serde_json::to_value(input).unwrap();
-        assert_eq!(
-            serde_json::from_value::<InputSettings>(wire.clone()).unwrap(),
-            input
-        );
-        wire.as_object_mut().unwrap().remove("predict");
-        wire.as_object_mut().unwrap().remove("single_chars");
-        wire.as_object_mut().unwrap().remove("next_word");
-        let old = serde_json::from_value::<InputSettings>(wire).unwrap();
-        assert_eq!(old.predict, None);
-        assert_eq!(old.single_chars, None);
-        assert_eq!(old.next_word, None);
-        assert_eq!(old.switch_mode, input.switch_mode);
-        assert_eq!(old.english_mode, input.english_mode);
-    }
-
-    #[test]
-    fn old_server_does_not_register_new_hotkey_and_new_field_roundtrips() {
-        let old: InputSettings =
-            serde_json::from_str(r#"{"switch_mode":"shift","english_mode":true}"#).unwrap();
-        assert!(old.toggle_traditional.is_none());
-        assert!(old.english_candidates);
-        let new = InputSettings {
-            toggle_traditional: Some(KeyCombo::TRADITIONAL_DEFAULT),
-            english_candidates: false,
-            ..old
-        };
-        assert_eq!(
-            serde_json::from_str::<InputSettings>(&serde_json::to_string(&new).unwrap()).unwrap(),
-            new
-        );
-    }
-}
-
 /// Server 发给 DLL 的消息。`Frame` 带浮点列宽，没有 `Eq`，这里也只有 `PartialEq`。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum ServerMessage {
@@ -244,5 +197,52 @@ impl ServerMessage {
             | Self::ModeSync { session, .. }
             | Self::RequestSelection { session, .. } => session,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::InputSettings;
+    use crate::config::KeyCombo;
+
+    #[test]
+    fn old_server_settings_disable_the_new_preserved_shortcut() {
+        let input = InputSettings {
+            predict: Some(KeyCombo::PREDICT_DEFAULT),
+            single_chars: Some(KeyCombo::SINGLE_CHARS_DEFAULT),
+            next_word: Some(KeyCombo::NEXT_WORD_DEFAULT),
+            ..InputSettings::default()
+        };
+        let mut wire = serde_json::to_value(input).unwrap();
+        assert_eq!(
+            serde_json::from_value::<InputSettings>(wire.clone()).unwrap(),
+            input
+        );
+        wire.as_object_mut().unwrap().remove("predict");
+        wire.as_object_mut().unwrap().remove("single_chars");
+        wire.as_object_mut().unwrap().remove("next_word");
+        let old = serde_json::from_value::<InputSettings>(wire).unwrap();
+        assert_eq!(old.predict, None);
+        assert_eq!(old.single_chars, None);
+        assert_eq!(old.next_word, None);
+        assert_eq!(old.switch_mode, input.switch_mode);
+        assert_eq!(old.english_mode, input.english_mode);
+    }
+
+    #[test]
+    fn old_server_does_not_register_new_hotkey_and_new_field_roundtrips() {
+        let old: InputSettings =
+            serde_json::from_str(r#"{"switch_mode":"shift","english_mode":true}"#).unwrap();
+        assert!(old.toggle_traditional.is_none());
+        assert!(old.english_candidates);
+        let new = InputSettings {
+            toggle_traditional: Some(KeyCombo::TRADITIONAL_DEFAULT),
+            english_candidates: false,
+            ..old
+        };
+        assert_eq!(
+            serde_json::from_str::<InputSettings>(&serde_json::to_string(&new).unwrap()).unwrap(),
+            new
+        );
     }
 }

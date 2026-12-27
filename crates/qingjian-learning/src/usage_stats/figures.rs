@@ -91,22 +91,23 @@ pub fn fastest_day(days: &BTreeMap<Date, Usage>) -> Option<(Date, f64)> {
 /// 打字不到 `min_ms` 不算。
 pub fn speed(usage: &Usage, min_ms: u64) -> Option<f64> {
     (usage.typing_ms >= min_ms)
-        .then(|| usage.typed_hanzi as f64 * 60_000.0 / usage.typing_ms as f64)
+        .then_some(usage.typed_hanzi as f64 * 60_000.0 / usage.typing_ms as f64)
 }
 
 /// 选的是首选的比例。
 pub fn first_choice_rate(usage: &Usage) -> Option<f64> {
-    (usage.choices > 0).then(|| usage.first_choices as f64 / usage.choices as f64)
+    (usage.choices > 0).then_some(usage.first_choices as f64 / usage.choices as f64)
 }
 
 /// 上屏前没退格、没删过的比例（一次打对）。
 pub fn clean_rate(usage: &Usage) -> Option<f64> {
-    (usage.choices > 0).then(|| 1.0 - usage.edited as f64 / usage.choices as f64)
+    (usage.choices > 0).then_some(1.0 - usage.edited as f64 / usage.choices as f64)
 }
 
 /// 每个字平均敲几键（与速度同一批上屏）。
 pub fn keys_per_hanzi(usage: &Usage) -> Option<f64> {
-    (usage.keys > 0 && usage.typed_hanzi > 0).then(|| usage.keys as f64 / usage.typed_hanzi as f64)
+    (usage.keys > 0 && usage.typed_hanzi > 0)
+        .then_some(usage.keys as f64 / usage.typed_hanzi as f64)
 }
 
 #[cfg(test)]
